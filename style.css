@@ -1,0 +1,114 @@
+/* ---------- Colors in one place (easy to change!) ---------- */
+:root {
+  --x-color: #ff5a5f;      /* coral red for X */
+  --o-color: #00a6a6;      /* teal for O */
+  --win-color: #ffe066;    /* yellow for winning cells */
+  --text: #2b2d42;         /* dark blue-grey text */
+}
+
+/* Make width/height include padding and border (simpler math) */
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Page background + centering ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;                 /* at least the full screen height */
+  display: flex;                     /* flexbox lets us center things */
+  justify-content: center;           /* center horizontally */
+  align-items: center;               /* center vertically */
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #5f0a87, #1f4e9c, #00a6a6);
+}
+
+/* ---------- The white game card ---------- */
+.game {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  width: 92%;                        /* shrinks on small screens */
+  max-width: 420px;                  /* but never gets too big */
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.status {
+  margin: 0 0 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  min-height: 1.6em;                 /* keeps layout from jumping */
+}
+
+/* ---------- The board: a 3x3 grid ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */
+  gap: 10px;                              /* space between cells */
+  margin-bottom: 24px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;               /* always a perfect square */
+  font-size: clamp(2.5rem, 12vw, 4rem); /* big, but scales with screen */
+  font-weight: bold;
+  font-family: inherit;
+  background: #eef1f8;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;   /* smooth changes */
+}
+
+/* Hover effect (only on empty cells) */
+.cell:hover:not(.taken) {
+  background: #dde3f3;
+  transform: scale(1.05);
+}
+
+/* Cells that already have a mark */
+.cell.taken {
+  cursor: not-allowed;
+}
+
+/* X and O look different */
+.cell.x { color: var(--x-color); }
+.cell.o { color: var(--o-color); }
+
+/* The three winning cells */
+.cell.win {
+  background: var(--win-color);
+  transform: scale(1.08);
+}
+
+/* ---------- Restart button ---------- */
+.restart {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: #5f0a87;
+  border: none;
+  border-radius: 999px;            /* pill shape */
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.restart:hover {
+  background: #7b1fa2;
+  transform: translateY(-2px);
+}
+
+/* Visible outline for keyboard users */
+.cell:focus-visible,
+.restart:focus-visible {
+  outline: 3px solid #5f0a87;
+  outline-offset: 3px;
+}

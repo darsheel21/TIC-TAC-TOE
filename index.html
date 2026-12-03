@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page scale correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+
+  <!-- Link the CSS file (relative path: same folder) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The centered white card that holds the whole game -->
+  <main class="game">
+    <h1>Tic Tac Toe</h1>
+
+    <!-- Shows whose turn it is, or who won -->
+    <p id="status" class="status">Player X's turn</p>
+
+    <!-- The 3x3 board: 9 buttons, numbered 0 to 8 with data-index -->
+    <div id="board" class="board">
+      <button class="cell" data-index="0" aria-label="Cell 1"></button>
+      <button class="cell" data-index="1" aria-label="Cell 2"></button>
+      <button class="cell" data-index="2" aria-label="Cell 3"></button>
+      <button class="cell" data-index="3" aria-label="Cell 4"></button>
+      <button class="cell" data-index="4" aria-label="Cell 5"></button>
+      <button class="cell" data-index="5" aria-label="Cell 6"></button>
+      <button class="cell" data-index="6" aria-label="Cell 7"></button>
+      <button class="cell" data-index="7" aria-label="Cell 8"></button>
+      <button class="cell" data-index="8" aria-label="Cell 9"></button>
+    </div>
+
+    <button id="restart" class="restart">Restart game</button>
+  </main>
+
+  <!-- Link the JavaScript file at the END so the HTML loads first -->
+  <script src="script.js"></script>
+</body>
+</html>
